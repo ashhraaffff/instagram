@@ -9,7 +9,4 @@ import retrofit2.http.POST
 interface ApiService {
     @GET("user/feed")
     suspend fun getFeed(): FeedResponse
-
-    @POST("user/like")
-    suspend fun likePost(@Body body: Map<String, Any>): Response<Any>
 }

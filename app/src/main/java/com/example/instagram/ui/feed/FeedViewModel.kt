@@ -4,17 +4,18 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.instagram.data.local.AppDatabase
 import com.example.instagram.data.repository.PostRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-class FeedViewModel(application: Application) : AndroidViewModel(application) {
-    
-    private val repository: PostRepository
-    
+@HiltViewModel
+class FeedViewModel @Inject constructor(
+    private val repository: PostRepository,
+    application: Application
+) : AndroidViewModel(application) {
+
     init {
-        val dao = AppDatabase.getDatabase(application).postDao()
-        repository = PostRepository(dao)
         fetchFeed()
     }
 
