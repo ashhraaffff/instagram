@@ -5,7 +5,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.instagram.data.local.AppDatabase
+import com.example.instagram.data.model.Post
 import com.example.instagram.data.repository.PostRepository
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 class FeedViewModel(application: Application) : AndroidViewModel(application) {
@@ -19,7 +21,7 @@ class FeedViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Observe this in Activity
-    val feed = repository.posts.asLiveData()
+    val feed: Flow<List<Post>> = repository.posts
 
     fun fetchFeed() {
         viewModelScope.launch {
