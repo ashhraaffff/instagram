@@ -39,6 +39,6 @@ class LoginActivity : AppCompatActivity() {
 
     private fun navigateToFeed() {
         startActivity(Intent(this, FeedActivity::class.java))
-        finish()
+        finish() //kills the LoginActivity
     }
 }

@@ -2,11 +2,11 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("kotlin-kapt") // Required for Room & Moshi codegen
-    // id("com.google.devtools.ksp") // Use KSP if you prefer, but kapt is standard for assignments
+    id("com.google.dagger.hilt.android")
 }
 
 android {
-    namespace = "com.example.instagram" // Double check this matches your package
+    namespace = "com.example.instagram" 
     compileSdk = 34
 
     defaultConfig {
@@ -19,7 +19,7 @@ android {
     }
 
     buildFeatures {
-        viewBinding = true // Enable ViewBinding for easier UI code
+        viewBinding = true 
     }
 
     compileOptions {
@@ -58,4 +58,11 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.16.0")
 
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+
+    //hilt
+    implementation("com.google.dagger:hilt-android:2.54")
+    kapt("com.google.dagger:hilt-compiler:2.54")
+    implementation("androidx.hilt:hilt-lifecycle-viewmodel:1.3.0")
+    kapt("androidx.hilt:hilt-compiler:1.3.0")
 }

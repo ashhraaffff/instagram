@@ -2,8 +2,9 @@ package com.example.instagram.data.repository
 
 import com.example.instagram.data.local.PostDao
 import com.example.instagram.data.remote.RetrofitInstance
+import javax.inject.Inject
 
-class PostRepository(private val postDao: PostDao) {
+class PostRepository @Inject constructor(private val postDao: PostDao) {
 
     val posts = postDao.getAllPosts()
 
